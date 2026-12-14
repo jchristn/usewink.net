@@ -8,7 +8,7 @@ SITE = 'https://usewink.net'
 REPO = 'https://github.com/jchristn/Wink'
 DISCORD = 'https://discord.gg/tRAN8HgvK5'
 DATE = '2026-12-14'
-APPSTORE = 'https://apps.apple.com/us/app/wink-base-station/id6846924989'
+APPSTORE = 'https://apps.apple.com/app/id6846924989'
 # Set to the Google Play listing URL when the Android app is live; the Google Play badge then appears next to Apple's.
 GOOGLE_PLAY = None
 
