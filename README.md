@@ -19,6 +19,11 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Then open http://127.0.0.1:8000.
 
+The pages are written by `build.py` (Python 3, standard library only), so that the header, footer, and head tags stay the
+same on every page. Edit `build.py`, run `python3 build.py`, and commit both the script and the HTML it writes. It refuses
+to write a page that contains an em dash, an en dash, or `localhost`. When the Android app is live on Google Play, set
+`GOOGLE_PLAY` at the top to the listing URL and run it again: the Google Play badge appears next to the App Store one.
+
 ## Files
 
 - `index.html`: home page (hero, what Wink does, a tabbed tour of the dashboard, privacy, cameras, the app, install, FAQ)
@@ -38,8 +43,8 @@ Then open http://127.0.0.1:8000.
   Google badge's transparent margin was trimmed. The Google Play badge is not shown until the Android app is listed.
 - `CNAME`: GitHub Pages custom domain (`usewink.net`)
 
-Every page repeats the same header, footer, and head tags (canonical URL, Open Graph, Twitter card). When you change one,
-change it on every page. The home page carries the JSON-LD.
+Every page repeats the same header, footer, and head tags (canonical URL, Open Graph, Twitter card), written by `build.py`.
+The home page carries the JSON-LD.
 
 ## Deployment
 
