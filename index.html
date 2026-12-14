@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wink: home security for PoE cameras, on your own computer</title>
+  <meta name="description" content="Wink finds the PoE cameras on your network, records them all day, and lets you look back at any of them from a browser or a phone. Video stays on your computer.">
+  <link rel="canonical" href="https://usewink.net/">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root { --bg: #F4F6F2; --text: #1D2722; --accent: #2D6048; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #1D2722; --text: #E2E8E1; --accent: #87AC94; } }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--text);
+      font: 18px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; padding: 2rem; box-sizing: border-box; }
+    main { max-width: 36rem; }
+    img { width: min(320px, 80vw); height: auto; }
+    a { color: var(--accent); font-weight: 600; }
+    .dark { display: none; }
+    @media (prefers-color-scheme: dark) { .light { display: none; } .dark { display: inline; } }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="light" src="assets/logo-light.png" alt="Wink">
+    <img class="dark" src="assets/logo-dark.png" alt="Wink">
+    <p>Wink finds the PoE cameras on your network, records them all day, and lets you look back at any of them from a
+      browser or a phone. Video stays on your computer.</p>
+    <p><a href="https://github.com/jchristn/Wink">Wink on GitHub</a></p>
+  </main>
+</body>
+</html>
