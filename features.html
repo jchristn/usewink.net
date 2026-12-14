@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Features | Wink</title>
+  <meta name="description" content="Camera discovery, all-day recording, motion events, footage and clips, a live camera wall, 12 languages, and a REST API. Everything Wink does, and what it does not do yet.">
+  <link rel="canonical" href="https://usewink.net/features.html">
+  <meta property="og:site_name" content="Wink">
+  <meta property="og:title" content="Features | Wink">
+  <meta property="og:description" content="Camera discovery, all-day recording, motion events, footage and clips, a live camera wall, 12 languages, and a REST API. Everything Wink does, and what it does not do yet.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://usewink.net/features.html">
+  <meta property="og:image" content="https://usewink.net/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wink: your cameras, recorded at home.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Features | Wink">
+  <meta name="twitter:description" content="Camera discovery, all-day recording, motion events, footage and clips, a live camera wall, 12 languages, and a REST API. Everything Wink does, and what it does not do yet.">
+  <meta name="twitter:image" content="https://usewink.net/assets/og-image.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#2D6048">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Apply the theme before first paint. A saved choice wins; otherwise follow the system.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('wink-site-theme'); } catch (e) {}
+      var theme = saved;
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Wink home">
+        <img class="for-light" src="assets/logo-light.png" alt="Wink" width="102" height="34">
+        <img class="for-dark" src="assets/logo-dark.png" alt="Wink" width="102" height="34">
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="features.html" aria-current="page">Features</a>
+        <a href="get-started.html">Get started</a>
+        <a href="app.html">App</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-button" href="https://github.com/jchristn/Wink" aria-label="Wink on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+        <button class="icon-button theme-toggle" type="button" aria-label="Change theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button class="icon-button menu-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1>Features</h1>
+        <p>What Wink does today, at version 0.1.0, and what it doesn't do yet. Everything here works in the dashboard,
+          and almost all of it in the app too.</p>
+        <ul class="toc">
+          <li><a href="#cameras">Cameras</a></li>
+          <li><a href="#recording">Recording</a></li>
+          <li><a href="#motion">Motion</a></li>
+          <li><a href="#footage">Footage and clips</a></li>
+          <li><a href="#live">Live</a></li>
+          <li><a href="#everything-else">Everything else</a></li>
+          <li><a href="#not-yet">Not yet</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="cameras" style="padding-top:1rem">
+      <div class="container">
+        <div class="split">
+          <div>
+            <h2>Cameras that set themselves up</h2>
+            <p>Every 60 seconds Wink tries each address of your network and asks whatever answers whether it is a
+              camera. It searches the network you opened the dashboard on, and any others you add, such as a separate
+              camera VLAN. New cameras appear with their make and model and a Set up button that shows their live
+              picture, so you can tell the porch from the garage before you name them.</p>
+            <p>Sign in to a camera once and Wink reads its video addresses, starts recording, and shows what the camera
+              says about itself, with a link to its own web page.</p>
+            <ul class="checks">
+              <li>ONVIF discovery, or a camera added by its RTSP or HTTP stream address</li>
+              <li>The name and time written on the picture, changed from Wink over ONVIF, Hikvision ISAPI, the Dahua
+                HTTP API, or Axis VAPIX</li>
+              <li>Every camera's clock set to your household's time zone, and checked again every few hours</li>
+            </ul>
+          </div>
+          <div><div class="frame"><div class="frame-bar"><span></span><span></span><span></span></div><img class="for-light" src="assets/screens/cameras-light.jpg" alt="The Wink Cameras page" width="1600" loading="lazy"><img class="for-dark" src="assets/screens/cameras-dark.jpg" alt="The Wink Cameras page" width="1600" loading="lazy"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="recording">
+      <div class="container">
+        <div class="section-head">
+          <h2>Recording that fits your disk</h2>
+          <p>Wink copies video exactly as the camera sends it, in files of one minute, without converting it. That is
+            why a small computer keeps up, and why the newest minute appears a minute late.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></div><h3>Per-camera modes</h3><p>All day, only on motion, or not at all. The garage can record on motion while the front door records around the clock.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Keep what you need</h3><p>Video is kept for 7 days by default. Set a limit in gigabytes, a minimum of free space, or both, and the oldest video goes first.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h3>Quiet hours cost less</h3><p>A camera can delete its video without motion after a few hours or a day, and keep the minutes around each event for the full time.</p></div>
+        </div>
+        <div class="note reveal" style="margin-top:2rem">
+          <p>The Storage card on the Home page measures how fast video is actually arriving and tells you whether your
+            disk holds the days you asked for. One camera at 4 Mbit/s uses about 43 GB a day; four of them need about
+            1.2 TB for a week.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="motion">
+      <div class="container">
+        <div class="split reverse">
+          <div><div class="frame"><div class="frame-bar"><span></span><span></span><span></span></div><img class="for-light" src="assets/screens/events-light.jpg" alt="Motion events with pictures in the Wink dashboard" width="1600" loading="lazy"><img class="for-dark" src="assets/screens/events-dark.jpg" alt="Motion events with pictures in the Wink dashboard" width="1600" loading="lazy"></div></div>
+          <div>
+            <h2>Motion you can trust</h2>
+            <p>Each camera has a sensitivity and a grid of areas to ignore. Paint over the tree that moves in the wind,
+              the busy road, or the neighbour's front door, and Wink stops counting them. Movement has to last about a
+              second before it becomes an event, so a passing headlight doesn't wake anything up.</p>
+            <p>Each event keeps a picture. The timeline shows every camera's events for the last hour, day, or week,
+              and a heatmap shows when your cameras are busiest. Mark events reviewed one at a time, or a page at once,
+              and the ones you haven't seen stay red.</p>
+            <ul class="checks">
+              <li>Optional: a sentence describing each event's picture, from an AI provider you choose. Off unless you
+                turn it on.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="footage">
+      <div class="container">
+        <div class="split">
+          <div>
+            <h2>Footage and clips</h2>
+            <p>Choose a camera, a day, and a moment, and Wink plays it back with the day's events beside the video.
+              Drag across the timeline to select a stretch and save it as a clip of up to 60 minutes.</p>
+            <p>Clips are kept for 30 days by default, separately from recordings, so the evidence survives after the
+              week of video it came from is gone. Download a clip as MP4, or create a public link that anyone can open
+              without signing in, until you stop sharing it.</p>
+            <ul class="checks">
+              <li>Delete the recordings of one camera, one period, or both</li>
+              <li>Clips are never deleted to make room for new video</li>
+            </ul>
+          </div>
+          <div><div class="frame"><div class="frame-bar"><span></span><span></span><span></span></div><img class="for-light" src="assets/screens/footage-light.jpg" alt="Playing back recordings in Wink" width="1600" loading="lazy"><img class="for-dark" src="assets/screens/footage-dark.jpg" alt="Playing back recordings in Wink" width="1600" loading="lazy"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="live">
+      <div class="container">
+        <div class="split reverse">
+          <div><div class="frame"><div class="frame-bar"><span></span><span></span><span></span></div><img class="for-light" src="assets/screens/live-light.jpg" alt="Four live cameras in Wink" width="1600" loading="lazy"><img class="for-dark" src="assets/screens/live-dark.jpg" alt="Four live cameras in Wink" width="1600" loading="lazy"></div></div>
+          <div>
+            <h2>Live, on any screen</h2>
+            <p>The Live page shows every camera at once in a wall of 1, 4, 9, or 16. Full screen hides everything but the
+              video, which makes an old monitor by the front door into a camera wall. Each tile goes straight to that
+              camera's recordings.</p>
+            <p>Every page refreshes itself on a schedule you choose, from every 15 seconds to never, and remembers your
+              choice per page.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="everything-else">
+      <div class="container">
+        <div class="section-head">
+          <h2>Everything else</h2>
+          <p>The parts you only notice when they're missing.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>12 languages</h3><p>English, German, Spanish, French, Italian, Portuguese, Russian, Japanese, Chinese, Arabic, Hindi, and Malay, in the dashboard and the app.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div><h3>People</h3><p>Add the people in your household with their own sign-in. Everyone who can sign in can see and do everything; Wink has no roles.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div><h3>A REST API</h3><p>Everything the dashboard does is in the API, documented with a Postman collection, so your own scripts can do it too.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Sign-in protection</h3><p>Failed sign-ins are limited per visitor, sessions can be ended from the dashboard, and an audit log records who changed what.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3>Monitoring</h3><p>Prometheus, Tempo, Loki, and Grafana dashboards are included for anyone who wants to watch Wink itself.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></div><h3>Two compose files away from HTTPS</h3><p>Add one file and a domain name, and Caddy gets and renews a certificate so you can reach Wink from anywhere.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="not-yet">
+      <div class="narrow">
+        <h2>Not yet</h2>
+        <p>Wink is honest about its age. These are not in version 0.1.0:</p>
+        <ul class="checks">
+          <li><strong>Alerts.</strong> Next on the list: ntfy and webhooks that stay inside your network, and push
+            notifications to the Wink app.</li>
+          <li><strong>Arming and disarming.</strong></li>
+          <li><strong>Moving PTZ cameras</strong> from Wink. They record like any other camera.</li>
+          <li><strong>Two-way audio.</strong></li>
+        </ul>
+        <p>Want one of them sooner, or something else entirely? Say so on <a href="https://discord.gg/tRAN8HgvK5">Discord</a> or in a
+          <a href="https://github.com/jchristn/Wink/issues">GitHub issue</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img class="for-light" src="assets/logo-light.png" alt="Wink" width="90" height="30">
+          <img class="for-dark" src="assets/logo-dark.png" alt="Wink" width="90" height="30">
+          <p>A home security base station for PoE cameras. Your cameras, recorded at home.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="get-started.html">Get started</a></li>
+            <li><a href="app.html">Mobile app</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <ul>
+            <li><a href="support.html">Support</a></li>
+            <li><a href="https://discord.gg/tRAN8HgvK5">Discord</a></li>
+            <li><a href="https://github.com/jchristn/Wink/issues">Report a problem</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href="https://github.com/jchristn/Wink">GitHub</a></li>
+            <li><a href="https://github.com/jchristn/Wink/blob/main/CHANGELOG.md">Changelog</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> Lattice AI, LLC. Wink is open source under the <a href="https://github.com/jchristn/Wink/blob/main/LICENSE.md">MIT License</a>.</span>
+        <span>v0.1.0, alpha</span>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

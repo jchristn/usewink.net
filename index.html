@@ -4,29 +4,334 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wink: home security for PoE cameras, on your own computer</title>
-  <meta name="description" content="Wink finds the PoE cameras on your network, records them all day, and lets you look back at any of them from a browser or a phone. Video stays on your computer.">
+  <meta name="description" content="Wink finds the PoE cameras on your network, records them all day on a computer you own, and lets you look back at any of them from a browser or a phone. Free, open source, and no cloud.">
   <link rel="canonical" href="https://usewink.net/">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta property="og:site_name" content="Wink">
+  <meta property="og:title" content="Wink: home security for PoE cameras, on your own computer">
+  <meta property="og:description" content="Wink finds the PoE cameras on your network, records them all day on a computer you own, and lets you look back at any of them from a browser or a phone. Free, open source, and no cloud.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://usewink.net/">
+  <meta property="og:image" content="https://usewink.net/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wink: your cameras, recorded at home.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wink: home security for PoE cameras, on your own computer">
+  <meta name="twitter:description" content="Wink finds the PoE cameras on your network, records them all day on a computer you own, and lets you look back at any of them from a browser or a phone. Free, open source, and no cloud.">
+  <meta name="twitter:image" content="https://usewink.net/assets/og-image.png">
   <meta name="color-scheme" content="light dark">
-  <style>
-    :root { --bg: #F4F6F2; --text: #1D2722; --accent: #2D6048; }
-    @media (prefers-color-scheme: dark) { :root { --bg: #1D2722; --text: #E2E8E1; --accent: #87AC94; } }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--text);
-      font: 18px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; padding: 2rem; box-sizing: border-box; }
-    main { max-width: 36rem; }
-    img { width: min(320px, 80vw); height: auto; }
-    a { color: var(--accent); font-weight: 600; }
-    .dark { display: none; }
-    @media (prefers-color-scheme: dark) { .light { display: none; } .dark { display: inline; } }
-  </style>
+  <meta name="theme-color" content="#2D6048">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Wink",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Linux, macOS, Windows (Docker); iOS; Android",
+    "softwareVersion": "0.1.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://usewink.net/",
+    "downloadUrl": "https://github.com/jchristn/Wink",
+    "codeRepository": "https://github.com/jchristn/Wink",
+    "image": "https://usewink.net/assets/og-image.png",
+    "description": "A home security base station for PoE cameras. Wink finds the cameras on your network, records them all day on a computer you own, and lets you look back at any of them from a browser or a phone.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Lattice AI, LLC" }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Lattice AI, LLC",
+    "url": "https://usewink.net/",
+    "logo": "https://usewink.net/assets/glyph.png",
+    "sameAs": ["https://github.com/jchristn/Wink", "https://discord.gg/tRAN8HgvK5"]
+  }
+]
+  </script>
+  <script>
+    // Apply the theme before first paint. A saved choice wins; otherwise follow the system.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('wink-site-theme'); } catch (e) {}
+      var theme = saved;
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
 </head>
 <body>
-  <main>
-    <img class="light" src="assets/logo-light.png" alt="Wink">
-    <img class="dark" src="assets/logo-dark.png" alt="Wink">
-    <p>Wink finds the PoE cameras on your network, records them all day, and lets you look back at any of them from a
-      browser or a phone. Video stays on your computer.</p>
-    <p><a href="https://github.com/jchristn/Wink">Wink on GitHub</a></p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Wink home">
+        <img class="for-light" src="assets/logo-light.png" alt="Wink" width="102" height="34">
+        <img class="for-dark" src="assets/logo-dark.png" alt="Wink" width="102" height="34">
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="features.html">Features</a>
+        <a href="get-started.html">Get started</a>
+        <a href="app.html">App</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-button" href="https://github.com/jchristn/Wink" aria-label="Wink on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+        <button class="icon-button theme-toggle" type="button" aria-label="Change theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button class="icon-button menu-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Free and open source. v0.1.0 alpha.</span>
+        <h1>Your cameras, recorded at home.</h1>
+        <p class="lede">Wink turns a computer you already own into the base station for your PoE cameras. It finds them on
+          your network, records them all day, and lets you look back at any of them from a browser or a phone. The video
+          never leaves your house.</p>
+        <div class="button-row">
+          <a class="button button-primary" href="get-started.html">Get started</a>
+          <a class="button button-secondary" href="https://github.com/jchristn/Wink"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg> View on GitHub</a>
+        </div>
+        <p class="hero-note">No subscription, no cloud account, no monthly fee per camera.</p>
+        <div class="hero-shot"><div class="frame"><div class="frame-bar"><span></span><span></span><span></span></div><img class="for-light" src="assets/screens/live-light.jpg" alt="The Wink dashboard showing four cameras live" width="1600"><img class="for-dark" src="assets/screens/live-dark.jpg" alt="The Wink dashboard showing four cameras live" width="1600"></div></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head center">
+          <h2>A security camera system that answers to you</h2>
+          <p>Most camera systems want your video on their servers and a card on file. Wink is the opposite trade: you
+            bring a computer and a disk, and in return nobody else ever holds your footage.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>Finds your cameras</h3><p>Every minute Wink looks for ONVIF cameras on your network and lists the new ones with their make and model. You name each one and sign in once.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></div><h3>Records all day</h3><p>All day, only on motion, or not at all, chosen per camera. Video is kept for 7 days unless you pick another time, and old video makes room for new.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3>Notices motion</h3><p>Wink watches each picture for movement, saves a still of every event, and lets you blank out the tree that sways or the street that never sleeps.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></div><h3>Looks back anywhere</h3><p>Any camera, any day, any second that was recorded. A timeline shows where the motion is, so you stop scrubbing through empty driveway.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div><h3>Saves what matters</h3><p>Select a stretch of video and save it as a clip, download it as MP4, or share a link with a neighbour or the police.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Goes in your pocket</h3><p>The Wink app for iPhone, iPad, and Android shows live video, recordings, clips, and events, and can sit behind Face ID or a fingerprint.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <h2>See it before you install it</h2>
+          <p>These are real screens from Wink, recording the four simulated cameras of its demo: a front door, a
+            driveway, a backyard with a cat that wanders through, and a garage where nothing ever happens.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Dashboard pages">
+        <button class="tab" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" tabindex="0">Home</button>
+        <button class="tab" role="tab" id="tab-live" aria-controls="panel-live" aria-selected="false" tabindex="-1">Live</button>
+        <button class="tab" role="tab" id="tab-timeline" aria-controls="panel-timeline" aria-selected="false" tabindex="-1">Timeline</button>
+        <button class="tab" role="tab" id="tab-events" aria-controls="panel-events" aria-selected="false" tabindex="-1">Events</button>
+        <button class="tab" role="tab" id="tab-footage" aria-controls="panel-footage" aria-selected="false" tabindex="-1">Recordings</button>
+        <button class="tab" role="tab" id="tab-clips" aria-controls="panel-clips" aria-selected="false" tabindex="-1">Clips</button>
+        </div>
+      <div class="tab-panel" role="tabpanel" id="panel-home" aria-labelledby="tab-home"><div class="frame"><div class="frame-bar"><span></span><span></span><span></span></div><img class="for-light" src="assets/screens/home-light.jpg" alt="The Wink dashboard: Home" width="1600" loading="lazy"><img class="for-dark" src="assets/screens/home-dark.jpg" alt="The Wink dashboard: Home" width="1600" loading="lazy"></div><p class="tab-caption">Every camera with its status, the latest motion, and how long your disk will last at the rate video is arriving.</p></div>
+      <div class="tab-panel" role="tabpanel" id="panel-live" aria-labelledby="tab-live" hidden><div class="frame"><div class="frame-bar"><span></span><span></span><span></span></div><img class="for-light" src="assets/screens/live-light.jpg" alt="The Wink dashboard: Live" width="1600" loading="lazy"><img class="for-dark" src="assets/screens/live-dark.jpg" alt="The Wink dashboard: Live" width="1600" loading="lazy"></div><p class="tab-caption">All cameras at once, in a wall of 1, 4, 9, or 16. Full screen turns a spare monitor into a camera wall.</p></div>
+      <div class="tab-panel" role="tabpanel" id="panel-timeline" aria-labelledby="tab-timeline" hidden><div class="frame"><div class="frame-bar"><span></span><span></span><span></span></div><img class="for-light" src="assets/screens/timeline-light.jpg" alt="The Wink dashboard: Timeline" width="1600" loading="lazy"><img class="for-dark" src="assets/screens/timeline-dark.jpg" alt="The Wink dashboard: Timeline" width="1600" loading="lazy"></div><p class="tab-caption">Every event from every camera over the last hour, day, or week. Red marks are the ones nobody has looked at yet.</p></div>
+      <div class="tab-panel" role="tabpanel" id="panel-events" aria-labelledby="tab-events" hidden><div class="frame"><div class="frame-bar"><span></span><span></span><span></span></div><img class="for-light" src="assets/screens/events-light.jpg" alt="The Wink dashboard: Events" width="1600" loading="lazy"><img class="for-dark" src="assets/screens/events-dark.jpg" alt="The Wink dashboard: Events" width="1600" loading="lazy"></div><p class="tab-caption">Motion with a picture of each event, filtered by camera, type, and time. Mark one reviewed, or a whole page at once.</p></div>
+      <div class="tab-panel" role="tabpanel" id="panel-footage" aria-labelledby="tab-footage" hidden><div class="frame"><div class="frame-bar"><span></span><span></span><span></span></div><img class="for-light" src="assets/screens/footage-light.jpg" alt="The Wink dashboard: Recordings" width="1600" loading="lazy"><img class="for-dark" src="assets/screens/footage-dark.jpg" alt="The Wink dashboard: Recordings" width="1600" loading="lazy"></div><p class="tab-caption">Pick a camera and a day and play any moment of it. Drag across the timeline to save the part that matters.</p></div>
+      <div class="tab-panel" role="tabpanel" id="panel-clips" aria-labelledby="tab-clips" hidden><div class="frame"><div class="frame-bar"><span></span><span></span><span></span></div><img class="for-light" src="assets/screens/clips-light.jpg" alt="The Wink dashboard: Clips" width="1600" loading="lazy"><img class="for-dark" src="assets/screens/clips-dark.jpg" alt="The Wink dashboard: Clips" width="1600" loading="lazy"></div><p class="tab-caption">Saved clips, kept for 30 days by default. Download one as MP4, or share it with a link that works without signing in.</p></div>
+      </div>
+    </section>
+
+    <section class="section band">
+      <div class="container">
+        <div class="split">
+          <div>
+            <h2>Your video stays on your computer</h2>
+            <p>Wink has no cloud service behind it. The server runs in Docker on your own machine, keeps its database in
+              one SQLite file, and writes video to the disk you choose. The dashboard and the app talk to that computer
+              and nothing else.</p>
+            <p>We can't see your cameras, and we couldn't hand your footage to anyone if we were asked, because we
+              never had it. Read the <a href="privacy.html">privacy policy</a>; it is short because there is little to say.</p>
+          </div>
+          <div class="grid">
+            <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20"/><path d="M5.8 8.6A6 6 0 0 0 7 20h10a4.5 4.5 0 0 0 2.6-.8M21.6 15.4A4.5 4.5 0 0 0 17 10h-1.3A8 8 0 0 0 10 4.2"/></svg></div><h3>No account with us</h3><p>You create your own users on your own server. There is nothing to sign up for.</p></div>
+            <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Passwords encrypted</h3><p>Camera passwords and AI keys are encrypted in the database with a key that stays on your computer.</p></div>
+            <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20"/><path d="M6.7 6.7C3.9 8.4 2 12 2 12s3.6 7 10 7c1.9 0 3.6-.6 5-1.5M10 5.2A9.9 9.9 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.4 3.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></div><h3>No tracking</h3><p>No ads, analytics, or crash reporting in the server, the dashboard, or the apps.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="split">
+          <div>
+            <h2>Works with the cameras people actually buy</h2>
+            <p>If a PoE camera speaks ONVIF, Wink finds it by itself. That covers most cameras from Reolink, Amcrest,
+              Hikvision, Dahua, Axis, Hanwha, FLIR and Lorex, and Uniview. A camera without ONVIF still works when you
+              give Wink the address of its RTSP stream.</p>
+            <p>Wink also talks to cameras in their own languages, Hikvision ISAPI, the Dahua HTTP API, and Axis VAPIX, so
+              it can change the name written on the picture and keep every camera's clock in your time zone.</p>
+            <ul class="checks">
+              <li>Copies video as the camera sends it, so a Raspberry Pi 5 or an old laptop can keep up</li>
+              <li>Runs on amd64 and arm64, on Linux, Windows, and macOS, and on a NAS with Docker</li>
+              <li>A dashboard and app in 12 languages, Arabic included, right to left</li>
+            </ul>
+          </div>
+          <div><div class="frame"><div class="frame-bar"><span></span><span></span><span></span></div><img class="for-light" src="assets/screens/cameras-light.jpg" alt="The Wink Cameras page listing four cameras" width="1600" loading="lazy"><img class="for-dark" src="assets/screens/cameras-dark.jpg" alt="The Wink Cameras page listing four cameras" width="1600" loading="lazy"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="split reverse">
+          <div class="phones">
+            <img src="assets/app/live.jpg" alt="The Wink app showing four live cameras" width="600" height="1303" loading="lazy">
+            <img src="assets/app/camera.jpg" alt="One camera in the Wink app, with recent motion" width="600" height="1303" loading="lazy">
+          </div>
+          <div>
+            <h2>Check the driveway from the grocery store</h2>
+            <p>The app connects straight to your Wink server. At home that is its address on your network; away from
+              home it is a VPN such as Tailscale or the HTTPS address you set up. There is no relay in between that
+              could read along.</p>
+            <p>Watch live, scrub through today on a timeline, save a clip to your photos, or send someone a link to
+              it. The app is on its way to the App Store and Google Play.</p>
+            <a class="button button-secondary" href="app.html">More about the app</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="split">
+          <div>
+            <h2>Running in three commands</h2>
+            <p>Wink ships as two Docker images. The only file you need is the compose file. Download it into an empty
+              folder on the disk where the video should go and start it:</p>
+            <div class="code"><pre><code>mkdir wink &amp;&amp; cd wink
+curl -fsSLO https://raw.githubusercontent.com/jchristn/Wink/main/docker/compose.yaml
+docker compose up -d</code></pre></div>
+            <p>Open the dashboard at your computer's network address on port 8801, sign in as <code>admin@wink</code>
+              with the password <code>password</code>, and change it straight away. Your cameras show up within a
+              couple of minutes.</p>
+            <div class="button-row">
+              <a class="button button-primary" href="get-started.html">Read the full guide</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3>What you need</h3>
+            <ul class="checks">
+              <li>PoE cameras, ideally with ONVIF and H.264</li>
+              <li>A PoE switch with enough power for all of them</li>
+              <li>A computer that stays on, with Docker and 4 GB of memory</li>
+              <li>A disk: one camera at 4 Mbit/s fills about 43 GB a day</li>
+              <li>About an hour, most of it running cable</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="narrow faq">
+        <h2>Questions people ask first</h2>
+        <details>
+          <summary>What does it cost?</summary>
+          <p>Nothing. Wink is open source under the MIT License, the app is free, and there is no subscription. You pay
+            for your cameras, a switch, and a disk, once.</p>
+        </details>
+        <details>
+          <summary>Does my video go anywhere?</summary>
+          <p>No. Video is written to a folder on your computer and played from there. It leaves your house only when
+            you download a clip or share a link to one.</p>
+        </details>
+        <details>
+          <summary>Will my Wi-Fi or battery camera work?</summary>
+          <p>Probably not. Cameras that only work with their own cloud app, which includes most battery and Wi-Fi
+            cameras and doorbells sold with a subscription, don't offer a stream that Wink can record. Wired PoE
+            cameras with ONVIF or RTSP do.</p>
+        </details>
+        <details>
+          <summary>Can I watch when I'm away from home?</summary>
+          <p>Yes. The safest way is a VPN: many routers have one built in, and Tailscale works without touching the
+            router. If you'd rather use any browser, Wink includes an HTTPS setup with automatic certificates. The
+            <a href="get-started.html#away">guide</a> walks through both.</p>
+        </details>
+        <details>
+          <summary>Will it alert my phone when something moves?</summary>
+          <p>Not yet. Alerts are the next big piece of work: through <a href="https://ntfy.sh">ntfy</a> and webhooks
+            that never leave your network, and as push notifications to the Wink app. Until then, motion shows up on
+            the timeline and the events page.</p>
+        </details>
+        <details>
+          <summary>Is it ready to be my only security system?</summary>
+          <p>Not yet. Wink is alpha software at version 0.1.0, and settings and the API may still change between
+            versions. Run it, try it, and tell us what breaks, but don't let it be the only thing between you and a
+            break-in.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="narrow">
+        <h2>Bring your cameras home</h2>
+        <p class="lede">An hour of setup, and every camera you own records to a disk you control.</p>
+        <div class="button-row">
+          <a class="button button-primary" href="get-started.html">Get started</a>
+          <a class="button button-secondary" href="https://discord.gg/tRAN8HgvK5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg> Ask on Discord</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img class="for-light" src="assets/logo-light.png" alt="Wink" width="90" height="30">
+          <img class="for-dark" src="assets/logo-dark.png" alt="Wink" width="90" height="30">
+          <p>A home security base station for PoE cameras. Your cameras, recorded at home.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="get-started.html">Get started</a></li>
+            <li><a href="app.html">Mobile app</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <ul>
+            <li><a href="support.html">Support</a></li>
+            <li><a href="https://discord.gg/tRAN8HgvK5">Discord</a></li>
+            <li><a href="https://github.com/jchristn/Wink/issues">Report a problem</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href="https://github.com/jchristn/Wink">GitHub</a></li>
+            <li><a href="https://github.com/jchristn/Wink/blob/main/CHANGELOG.md">Changelog</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> Lattice AI, LLC. Wink is open source under the <a href="https://github.com/jchristn/Wink/blob/main/LICENSE.md">MIT License</a>.</span>
+        <span>v0.1.0, alpha</span>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
 </body>
 </html>

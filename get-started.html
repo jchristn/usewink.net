@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get started | Wink</title>
+  <meta name="description" content="Cameras, a PoE switch, a computer, and three commands. Set up Wink, add your cameras, and watch them from home or away.">
+  <link rel="canonical" href="https://usewink.net/get-started.html">
+  <meta property="og:site_name" content="Wink">
+  <meta property="og:title" content="Get started | Wink">
+  <meta property="og:description" content="Cameras, a PoE switch, a computer, and three commands. Set up Wink, add your cameras, and watch them from home or away.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://usewink.net/get-started.html">
+  <meta property="og:image" content="https://usewink.net/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wink: your cameras, recorded at home.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Get started | Wink">
+  <meta name="twitter:description" content="Cameras, a PoE switch, a computer, and three commands. Set up Wink, add your cameras, and watch them from home or away.">
+  <meta name="twitter:image" content="https://usewink.net/assets/og-image.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#2D6048">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Apply the theme before first paint. A saved choice wins; otherwise follow the system.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('wink-site-theme'); } catch (e) {}
+      var theme = saved;
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Wink home">
+        <img class="for-light" src="assets/logo-light.png" alt="Wink" width="102" height="34">
+        <img class="for-dark" src="assets/logo-dark.png" alt="Wink" width="102" height="34">
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="features.html">Features</a>
+        <a href="get-started.html" aria-current="page">Get started</a>
+        <a href="app.html">App</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-button" href="https://github.com/jchristn/Wink" aria-label="Wink on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+        <button class="icon-button theme-toggle" type="button" aria-label="Change theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button class="icon-button menu-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="narrow">
+        <h1>Get started</h1>
+        <p>From an empty box to cameras that record all day and that you can watch from home, and from anywhere if
+          you want. Plan on about an hour, most of it running cable.</p>
+        <ul class="toc">
+          <li><a href="#need">What you need</a></li>
+          <li><a href="#connect">Connect</a></li>
+          <li><a href="#cameras">Prepare the cameras</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#add">Add cameras</a></li>
+          <li><a href="#away">Away from home</a></li>
+          <li><a href="#update">Update</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="prose narrow" style="padding-bottom:4rem">
+      <div class="note"><p>Wink is alpha software at version 0.1.0. Don't rely on it as your only security system yet.
+        The <a href="https://github.com/jchristn/Wink/blob/main/GETTING_STARTED.md">guide in the repository</a> has more detail behind every step.</p></div>
+
+      <h2 id="need">1. What you need</h2>
+      <h3>Cameras</h3>
+      <p>Look for PoE IP cameras with "ONVIF Profile S" in the specifications. Most cameras from Reolink, Amcrest,
+        Hikvision, Dahua, Axis, Hanwha, FLIR and Lorex, and Uniview have it, and Wink finds them by itself. A camera
+        without ONVIF works too if it has an RTSP or HTTP stream address, which you enter yourself.</p>
+      <p>Set the cameras to H.264 if they offer it. H.265 records fine but doesn't play in every browser. Cameras that
+        only work with their own cloud app, which means most battery and Wi-Fi cameras, can't be added.</p>
+
+      <h3>A PoE switch</h3>
+      <p>Power over Ethernet sends power and network over one cable, so each camera needs one cable and no outlet. You
+        need one PoE port per camera and a switch whose "PoE budget" covers all of them with 20% to spare:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Camera</th><th>Usually needs</th><th>Standard</th></tr></thead>
+        <tbody>
+          <tr><td>Fixed bullet or dome</td><td>4 to 8 W, up to 12 W at night with infrared</td><td>802.3af (PoE)</td></tr>
+          <tr><td>With a heater, spotlight, or zoom</td><td>13 to 25 W</td><td>802.3at (PoE+)</td></tr>
+          <tr><td>PTZ (pan, tilt, zoom)</td><td>25 to 60 W</td><td>802.3at or 802.3bt (PoE++)</td></tr>
+        </tbody>
+      </table></div>
+      <p>Four dome cameras at 8 W need 32 W, so a 60 W switch is comfortable. An NVR with PoE ports is not a switch: the
+        cameras behind it usually can't be reached from the rest of the network.</p>
+
+      <h3>A computer that stays on</h3>
+      <p>Any 64-bit computer that runs Docker: a mini PC, an old laptop, a NAS, or a Raspberry Pi 5. Linux is the best
+        choice; Windows and macOS work with Docker Desktop. 4 GB of memory covers a few cameras. Connect it with a
+        cable, because Wi-Fi is too slow and unreliable for several video streams.</p>
+      <p>The disk decides how many days you keep:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Cameras at 4 Mbit/s</th><th>7 days</th><th>30 days</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>600 GB</td><td>2.6 TB</td></tr>
+          <tr><td>4</td><td>1.2 TB</td><td>5.2 TB</td></tr>
+          <tr><td>8</td><td>2.4 TB</td><td>10.4 TB</td></tr>
+        </tbody>
+      </table></div>
+      <p>A disk made for video recording, such as WD Purple or Seagate SkyHawk, lasts longest under constant writing. A
+        small UPS for the computer, the switch, and the router keeps recording through a power cut, which is exactly
+        when it matters.</p>
+
+      <h2 id="connect">2. Connect everything</h2>
+      <p>Plug the switch's uplink port into your router, each camera into a PoE port, and the Wink computer into the
+        router or the switch. Then, in your router, find the cameras and the Wink computer in the list of connected
+        devices and reserve their addresses (often called DHCP reservation or a static lease), so they never change.</p>
+
+      <h2 id="cameras">3. Prepare the cameras</h2>
+      <p>Open each camera's address in a browser and:</p>
+      <ol>
+        <li>Set a strong password for the admin user. Never keep the factory one.</li>
+        <li>Turn on ONVIF if it is a separate setting. Some cameras want a separate ONVIF user; create one and use it in Wink.</li>
+        <li>Set the main stream to H.264, 15 to 20 frames per second, and 2 to 6 Mbit/s.</li>
+        <li>Optional: turn off the camera's cloud service and UPnP if Wink is all you'll use.</li>
+      </ol>
+
+      <h2 id="install">4. Install Docker and Wink</h2>
+      <p>On Linux:</p>
+      <div class="code"><pre><code>curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker $USER      # sign out and in again afterwards
+docker compose version             # must print version 2 or later</code></pre></div>
+      <p>On Windows or macOS, install <a href="https://docs.docker.com/get-docker/">Docker Desktop</a> and turn on "Start
+        Docker Desktop when you sign in". On macOS, allow Docker to find devices on the local network when it asks.</p>
+      <p>Then make a folder for Wink on the disk where the video should go, and start it:</p>
+      <div class="code"><pre><code>mkdir wink &amp;&amp; cd wink
+curl -fsSLO https://raw.githubusercontent.com/jchristn/Wink/main/docker/compose.yaml
+docker compose up -d</code></pre></div>
+      <p>After a minute, <code>docker compose ps</code> should show both containers as healthy. Everything Wink keeps
+        lives in that folder: <code>data</code> for settings and the database, <code>media</code> for video and
+        pictures, and <code>logs</code>. Docker starts Wink again after a restart.</p>
+      <p>To put video on another disk, create a file named <code>.env</code> next to <code>compose.yaml</code> before the
+        first start, with a line such as <code>WINK_MEDIA_PATH=/mnt/cameras</code>.</p>
+
+      <h2 id="add">5. Sign in and add the cameras</h2>
+      <ol>
+        <li>Open the dashboard at the network address of the Wink computer, such as <code>http://192.168.1.10:8801</code>.
+          Wink learns from that address which network to search.</li>
+        <li>Sign in as <code>admin@wink</code> with the password <code>password</code>, then change it at once: click your
+          name at the top, then Change password.</li>
+        <li>Open Cameras. Within a minute or two your cameras appear as new. Press Set up, give each a name, and enter
+          the user name and password you set on the camera.</li>
+      </ol>
+      <p>A camera that doesn't appear usually has ONVIF turned off, or sits on another network. Add that network under
+        Cameras, such as <code>192.168.20.0/24</code>, or add the camera by its stream address.</p>
+      <p>No cameras yet? The <a href="https://github.com/jchristn/Wink/tree/main/docker/demo">demo</a> runs Wink with four simulated cameras,
+        the same ones in the screenshots on this site.</p>
+
+      <h2 id="away">6. Watch from away from home</h2>
+      <p>Anyone on the internet can try to sign in to an address that is open to the internet, and everyone who signs
+        in can see every camera. So before anything else, use a long password that you use nowhere else.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th></th><th>Good for</th><th>Open ports</th></tr></thead>
+        <tbody>
+          <tr><td><strong>VPN</strong> (recommended)</td><td>You and your family, on devices where you can install an app</td><td>None, or one for the VPN</td></tr>
+          <tr><td><strong>HTTPS with port forwarding</strong></td><td>Any browser, without an app</td><td>80 and 443</td></tr>
+        </tbody>
+      </table></div>
+      <p>With a VPN, strangers never even reach the sign-in page. Many routers have WireGuard or OpenVPN built in, and
+        <a href="https://tailscale.com/download">Tailscale</a> works without touching the router: install it on the Wink
+        computer and your phone, and open the Wink computer's Tailscale address on port 8801.</p>
+      <p>For HTTPS, Wink includes <code>compose.https.yaml</code>, which adds Caddy to get and renew a free certificate
+        for a domain name you point at your home. Never forward port 8801 or 8800 directly. The
+        <a href="https://github.com/jchristn/Wink#reach-wink-from-the-internet">README</a> has the step-by-step, including the firewall and what to
+        do when your provider shares one public address between customers.</p>
+
+      <h2 id="update">7. Keep it up to date</h2>
+      <p>In the Wink folder:</p>
+      <div class="code"><pre><code>docker compose pull
+docker compose up -d</code></pre></div>
+      <p>Your settings, cameras, and video stay where they are. The <a href="https://github.com/jchristn/Wink/blob/main/CHANGELOG.md">changelog</a>
+        says what changed.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img class="for-light" src="assets/logo-light.png" alt="Wink" width="90" height="30">
+          <img class="for-dark" src="assets/logo-dark.png" alt="Wink" width="90" height="30">
+          <p>A home security base station for PoE cameras. Your cameras, recorded at home.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="get-started.html">Get started</a></li>
+            <li><a href="app.html">Mobile app</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <ul>
+            <li><a href="support.html">Support</a></li>
+            <li><a href="https://discord.gg/tRAN8HgvK5">Discord</a></li>
+            <li><a href="https://github.com/jchristn/Wink/issues">Report a problem</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href="https://github.com/jchristn/Wink">GitHub</a></li>
+            <li><a href="https://github.com/jchristn/Wink/blob/main/CHANGELOG.md">Changelog</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> Lattice AI, LLC. Wink is open source under the <a href="https://github.com/jchristn/Wink/blob/main/LICENSE.md">MIT License</a>.</span>
+        <span>v0.1.0, alpha</span>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
