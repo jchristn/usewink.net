@@ -34,6 +34,8 @@ Then open http://127.0.0.1:8000.
   dark, taken from the demo in `docker/demo` (four simulated cameras, so no real home appears) at 1440 by 900 and scaled
   to 1600 wide; `app/` are the App Store screenshots from `src/Wink.Mobile/store/ios-6.9`; `og-image.png` is the 1200 by
   630 link preview
+- `assets/badge-app-store.svg` and `assets/badge-google-play.png`: the official store badges, unaltered except that the
+  Google badge's transparent margin was trimmed. The Google Play badge is not shown until the Android app is listed.
 - `CNAME`: GitHub Pages custom domain (`usewink.net`)
 
 Every page repeats the same header, footer, and head tags (canonical URL, Open Graph, Twitter card). When you change one,
